@@ -1,0 +1,15 @@
+import os
+os.environ["GRPC_VERBOSITy"] = "NONE"
+os.environ["GRPC_CPP_LOG_LEVEL"] = "NONE"
+os.environ["ABSL_LOGGING_MIN_LOG_LEVEL"] = "3"
+
+import google.generativeai as genai
+
+genai.configure(api_key="AIzaSyB6pUwxI1fu9WuH5ITrXYNDTLBVpmgrxS4")
+
+model = genai.GenerativeModel("gemini-2.5-flash",
+                              system_instruction="""Replies should be in french""",)
+
+response = model.generate_content("What is Integrated Programming and Technology")
+
+print(response.text)
